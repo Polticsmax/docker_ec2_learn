@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: fastapi
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      # This connection string matches the credentials in the 'db' service below
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/docker_demo_db
+    volumes:
+      - .:/app  # Syncs your local folder to the container for easier development
+
+  db:
+    container_name: postgres_db
+    image: postgres:15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=docker_demo_db
+
+volumes:
+  postgres_data:
